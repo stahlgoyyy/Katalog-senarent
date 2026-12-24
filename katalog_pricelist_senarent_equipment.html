@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENARENT EQUIPMENT - Katalog & Pricelist Update Des 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#09090b',
+                        darkcard: '#121215',
+                        darkborder: '#27272a',
+                        accent: '#f59e0b', // Amber/Gold accent for event equipment luxury
+                        accenthover: '#d97706',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for horizontal category pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Smooth tap highlight removal on mobile */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-darkbg text-zinc-100 font-sans antialiased selection:bg-amber-500 selection:text-zinc-950 pb-28">
+
+    <!-- Header Section -->
+    <header class="bg-zinc-950/80 border-b border-zinc-800/80 pt-5 pb-4 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 font-bold text-sm">
+                        SE
+                    </span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                        SENARENT <span class="text-amber-400">EQUIPMENT</span>
+                    </h1>
+                </div>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+                    Katalog & Pricelist Alat Event (Update Des 2026)
+                </p>
+            </div>
+            
+            <!-- Direct WhatsApp Contact Badge -->
+            <a href="https://wa.me/6285817598733?text=Halo%20SENARENT%20EQUIPMENT,%20saya%20ingin%20tanya%20ketersediaan%20alat%20event." 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all self-start sm:self-auto">
+                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                <span>WA: 0858-1759-8733</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Sticky Search & Category Filter Bar -->
+    <div class="sticky top-0 z-30 bg-darkbg/95 backdrop-blur-md border-b border-zinc-800/80 shadow-lg shadow-black/40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 space-y-3">
+            <!-- Search Input -->
+            <div class="relative flex items-center">
+                <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 pointer-events-none"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Cari item atau nomor... (cth: tiffany, sarnafil, meja, genset, 122)" 
+                    class="w-full bg-zinc-900 border border-zinc-700/80 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition-all"
+                >
+                <button 
+                    id="clearSearchBtn" 
+                    onclick="clearSearch()" 
+                    class="hidden absolute right-3 text-zinc-400 hover:text-white p-1 rounded-lg"
+                    aria-label="Hapus pencarian">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Category Horizontal Filter Pills -->
+            <div id="categoryContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- Buttons injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-4">
+        <!-- Result Counter & Quick Info -->
+        <div class="flex items-center justify-between text-xs text-zinc-400 mb-3">
+            <span id="resultCount">Menampilkan 146 dari 146 item</span>
+            <span class="text-zinc-500 hidden sm:inline">Klik <strong class="text-zinc-300">+ Tambah</strong> untuk hitung estimasi sewa</span>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- Cards injected via JS -->
+        </div>
+
+        <!-- Empty State (Shown when search finds nothing) -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-16 text-center px-4">
+            <div class="w-14 h-14 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-500 mb-3">
+                <i data-lucide="search-x" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-base font-semibold text-zinc-200">Item tidak ditemukan</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1 max-w-md">
+                Coba gunakan kata kunci lain (misal: "kursi", "tenda", "cover") atau reset filter kategori.
+            </p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium rounded-xl transition-colors">
+                Reset Pencarian & Filter
+            </button>
+        </div>
+    </main>
+
+    <!-- Floating Bottom Cart Bar (Kalkulator Estimasi Sewa) -->
+    <div id="floatingCartBar" class="fixed bottom-4 left-4 right-4 z-40 max-w-3xl mx-auto transition-transform duration-300 translate-y-32">
+        <div class="bg-zinc-900/95 backdrop-blur-lg border border-amber-500/40 rounded-2xl p-3.5 shadow-2xl shadow-black/80 flex items-center justify-between gap-3">
+            <button onclick="openCartModal()" class="flex items-center gap-3 text-left flex-1 min-w-0">
+                <div class="relative flex-shrink-0 w-10 h-10 rounded-xl bg-amber-500 text-zinc-950 flex items-center justify-center font-bold">
+                    <i data-lucide="calculator" class="w-5 h-5"></i>
+                    <span id="cartBadgeCount" class="absolute -top-1.5 -right-1.5 bg-white text-zinc-950 text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow">
+                        0
+                    </span>
+                </div>
+                <div class="truncate">
+                    <div class="text-[11px] text-zinc-400 font-medium">Estimasi Total Sewa</div>
+                    <div id="cartFloatingTotal" class="text-sm sm:text-base font-bold text-white truncate">Rp 0</div>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <button onclick="openCartModal()" class="px-3.5 py-2.5 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-xs sm:text-sm rounded-xl transition-all flex items-center gap-1.5 shadow-md shadow-amber-500/20">
+                    <span>Rincian</span>
+                    <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart / Estimator Modal Drawer -->
+    <div id="cartModal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="closeCartModal()" class="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- Modal Content -->
+        <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center p-0 sm:p-4 pointer-events-none">
+            <div class="bg-zinc-900 border-t sm:border border-zinc-800 w-full sm:max-w-xl rounded-t-3xl sm:rounded-2xl shadow-2xl pointer-events-auto flex flex-col max-h-[88vh]">
+                
+                <!-- Modal Header -->
+                <div class="flex items-center justify-between px-5 py-4 border-b border-zinc-800">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                            <i data-lucide="receipt" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-base font-bold text-white">Kalkulator Estimasi Sewa</h2>
+                            <p class="text-[11px] text-zinc-400">Atur jumlah (qty) item untuk menghitung total</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="clearCart()" class="text-xs text-rose-400 hover:text-rose-300 px-2.5 py-1.5 rounded-lg hover:bg-rose-500/10 transition-colors">
+                            Kosongkan
+                        </button>
+                        <button onclick="closeCartModal()" class="p-1.5 text-zinc-400 hover:text-white bg-zinc-800 rounded-lg">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Optional Event Info Inputs -->
+                <div class="px-5 py-3 bg-zinc-950/50 border-b border-zinc-800/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] text-zinc-400 mb-1">Tanggal Acara (Opsional)</label>
+                        <input type="text" id="eventDateInput" placeholder="Cth: 28 Des 2026" class="w-full bg-zinc-900 border border-zinc-800 focus:border-amber-500 rounded-lg px-3 py-1.5 text-xs text-white placeholder-zinc-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-zinc-400 mb-1">Lokasi / Kota (Opsional)</label>
+                        <input type="text" id="eventLocationInput" placeholder="Cth: Bekasi / Jakarta" class="w-full bg-zinc-900 border border-zinc-800 focus:border-amber-500 rounded-lg px-3 py-1.5 text-xs text-white placeholder-zinc-600 outline-none">
+                    </div>
+                </div>
+
+                <!-- Cart Items List -->
+                <div id="cartItemsList" class="p-5 overflow-y-auto space-y-3 flex-1">
+                    <!-- Cart items injected via JS -->
+                </div>
+
+                <!-- Modal Footer & Actions -->
+                <div class="p-5 border-t border-zinc-800 bg-zinc-950/80 rounded-b-2xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs sm:text-sm text-zinc-400">Total Estimasi Harga</span>
+                        <span id="modalTotalPrice" class="text-lg sm:text-xl font-extrabold text-amber-400">Rp 0</span>
+                    </div>
+                    <p class="text-[11px] text-zinc-500">
+                        *Harga belum termasuk biaya transport/instalasi luar area (jika ada).
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                        <button onclick="copySummaryToClipboard()" class="w-full py-3 px-4 bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-xs sm:text-sm rounded-xl transition-all flex items-center justify-center gap-2 border border-zinc-700">
+                            <i data-lucide="copy" class="w-4 h-4 text-amber-400"></i>
+                            <span>Salin Rincian ke WA</span>
+                        </button>
+                        <button onclick="sendOrderToWhatsApp()" class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Tanya via WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toastNotification" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
+        <div class="bg-zinc-800 border border-zinc-700 text-white px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 text-xs sm:text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+            <span id="toastMessage">Berhasil disalin!</span>
+        </div>
+    </div>
+
+    <script>
+        // Complete dataset of all 146 items from SENARENT EQUIPMENT Update Des 2026
+        const pricelistData = [
+            // Kursi & Sofa
+            { id: 1, name: "KURSI FUTURA POLOS", price: 9000, category: "Kursi & Sofa" },
+            { id: 2, name: "KURSI FUTURA COVER RUMBAI", price: 13000, category: "Kursi & Sofa" },
+            { id: 3, name: "KURSI FUTURA COVER KETAT/STRECT", price: 15000, category: "Kursi & Sofa" },
+            { id: 4, name: "KURSI FUTURA COVER KETAT/STRECT + PITA", price: 18000, category: "Kursi & Sofa" },
+            { id: 5, name: "KURSI KULIAH HITAM", price: 17000, category: "Kursi & Sofa" },
+            { id: 6, name: "KURSI KULIAH MERAH", price: 17000, category: "Kursi & Sofa" },
+            { id: 7, name: "KURSI DIREKTUR", price: 250000, category: "Kursi & Sofa" },
+            { id: 8, name: "KURSI CROSSBACK", price: 40000, category: "Kursi & Sofa" },
+            { id: 9, name: "KURSI TIFFANY PUTIH/GOLD + BANTALAN+PITA", price: 35000, category: "Kursi & Sofa" },
+            { id: 10, name: "KURSI TIFFANY AKRILIK+BANTALAN+PITA", price: 40000, category: "Kursi & Sofa" },
+            { id: 11, name: "KURSI OLIVIA AKRILIK+BANTALAN+PITA", price: 40000, category: "Kursi & Sofa" },
+            { id: 12, name: "KURSI GOSH AKRILIK+BANTALAN+PITA", price: 40000, category: "Kursi & Sofa" },
+            { id: 13, name: "KURSI LIPAT PUTIH", price: 20000, category: "Kursi & Sofa" },
+            { id: 14, name: "KURSI ANAK", price: 15000, category: "Kursi & Sofa" },
+            { id: 15, name: "KURSI/SOFA VIP KAYU", price: 250000, category: "Kursi & Sofa" },
+            { id: 16, name: "MEJA VIP KAYU + TAPLAK", price: 150000, category: "Meja & Barstool" },
+            { id: 17, name: "MEJA VIP KACA + TAPLAK", price: 150000, category: "Meja & Barstool" },
+            { id: 18, name: "SOFA SINGLE HITAM/PUTIH", price: 250000, category: "Kursi & Sofa" },
+            { id: 19, name: "SOFA DOUBLE HITAM/PUTIH", price: 500000, category: "Kursi & Sofa" },
+            { id: 20, name: "SOFA TRIPEL HITAM/PUTIH", price: 750000, category: "Kursi & Sofa" },
+            { id: 21, name: "SOFA OVAL SINGLE PUTIH", price: 250000, category: "Kursi & Sofa" },
+            { id: 22, name: "MEJA LESEHAN KOTAK POLOS(80x80)", price: 150000, category: "Meja & Barstool" },
+            { id: 23, name: "MEJA LESEHAN BUNDAR D120 PLUS COVER", price: 80000, category: "Meja & Barstool" },
+            { id: 24, name: "MEJA SUDUT PUTIH / CHOKLAT", price: 100000, category: "Meja & Barstool" },
+            { id: 25, name: "MEJA KONSUL", price: 500000, category: "Meja & Barstool" },
+            { id: 26, name: "MEJA AKAD", price: 500000, category: "Meja & Barstool" },
+            { id: 27, name: "MEJA RETRO KAYU D:60 CM", price: 150000, category: "Meja & Barstool" },
+            { id: 28, name: "SOFA MINIMALIS SINGLE", price: 250000, category: "Kursi & Sofa" },
+            { id: 29, name: "SOFA MINIMALIS DOUBLE", price: 500000, category: "Kursi & Sofa" },
+            { id: 30, name: "SOFA MINIMALIS TRIPEL", price: 750000, category: "Kursi & Sofa" },
+            { id: 31, name: "KURSI PUFF SINGLE PUTIH/HITAM/WARNA", price: 100000, category: "Kursi & Sofa" },
+            { id: 32, name: "KURSI PUFF DOUBLE PUTIH/HITAM", price: 150000, category: "Kursi & Sofa" },
+            { id: 33, name: "KURSI BARSTOOL PUTIH/HITAM", price: 100000, category: "Meja & Barstool" },
+            { id: 34, name: "MEJA BARSTOOL HITAM", price: 150000, category: "Meja & Barstool" },
+            { id: 35, name: "MEJA BARSTOOL PUTIH", price: 150000, category: "Meja & Barstool" },
+            { id: 36, name: "MEJA BAR STOOL COVER HITAM / PUTIH", price: 200000, category: "Meja & Barstool" },
+            { id: 37, name: "MEJA KOTAK 120x60 CM POLOS", price: 40000, category: "Meja & Barstool" },
+            { id: 38, name: "MEJA KOTAK 120x80 CM POLOS", price: 40000, category: "Meja & Barstool" },
+            { id: 39, name: "MEJA KOTAK 120x60 CM + COVER SKERTING", price: 50000, category: "Meja & Barstool" },
+            { id: 40, name: "MEJA KOTAK 120x80 CM + COVER SKERTING", price: 50000, category: "Meja & Barstool" },
+            { id: 41, name: "MEJA KOTAK 120x60 CM + COVER STRETCH HITAM/PUTIH", price: 60000, category: "Meja & Barstool" },
+            { id: 42, name: "MEJA KOTAK 120x60/120X80 + COVER TEBAR", price: 60000, category: "Meja & Barstool" },
+            { id: 43, name: "MEJA IBM 180x45 POLOS", price: 70000, category: "Meja & Barstool" },
+            { id: 44, name: "MEJA IBM 180x45+ COVER SEKERTING", price: 100000, category: "Meja & Barstool" },
+            { id: 45, name: "MEJA IBM 180x45+ COVER STRECH", price: 120000, category: "Meja & Barstool" },
+            { id: 46, name: "MEJA IBM 180x60 POLOS", price: 150000, category: "Meja & Barstool" },
+            { id: 47, name: "MEJA IBM 180x60+ COVER SKERTING", price: 180000, category: "Meja & Barstool" },
+            { id: 48, name: "MEJA IBM 180x60+ COVER STRETCH", price: 180000, category: "Meja & Barstool" },
+            { id: 49, name: "MEJA BUNDAR D120 + COVER", price: 80000, category: "Meja & Barstool" },
+            { id: 50, name: "MEJA BUNDAR D160 + COVER", price: 130000, category: "Meja & Barstool" },
+            { id: 51, name: "MEJA BUNDAR D180 + COVER", price: 150000, category: "Meja & Barstool" },
+            { id: 52, name: "MEJA BUNDAR D120 POLOS", price: 50000, category: "Meja & Barstool" },
+            { id: 53, name: "MEJA BUNDAR D160 POLOS", price: 80000, category: "Meja & Barstool" },
+            { id: 54, name: "MEJA BUNDAR D180 POLOS", price: 100000, category: "Meja & Barstool" },
+            { id: 55, name: "MEJA DEALING KACA 90CM", price: 150000, category: "Meja & Barstool" },
+            { id: 56, name: "MEJA TEST 80X50CM", price: 75000, category: "Meja & Barstool" },
+            { id: 57, name: "MEJA KACA RIAS KOTAK HITAM", price: 350000, category: "Meja & Barstool" },
+            { id: 58, name: "MEJA KACA RIAS PUTIH+LAMPU", price: 350000, category: "Meja & Barstool" },
+            { id: 59, name: "KACA STANDING 178x46CM", price: 400000, category: "Podium & Perlengkapan Event" },
+            { id: 60, name: "BANTAL LESEHAN", price: 25000, category: "Kursi & Sofa" },
+            { id: 61, name: "BEANBAG", price: 75000, category: "Kursi & Sofa" },
+            { id: 62, name: "BANTAL LIPAT LESEHAN", price: 40000, category: "Kursi & Sofa" },
+            { id: 63, name: "MEJA KURSI TAMAN 120 SET un 4 orang", price: 250000, category: "Kursi & Sofa" },
+            { id: 64, name: "MEJA KURSI TAMAN 180 SET un 6 orang", price: 350000, category: "Kursi & Sofa" },
+            { id: 65, name: "MEJA KURSI TAMAN 2IN1", price: 350000, category: "Kursi & Sofa" },
+            { id: 66, name: "MISTYFAN", price: 350000, category: "AC & Genset" },
+            { id: 67, name: "Q Line/TIANG ANTRIAN (pita merah, biru)", price: 90000, category: "Podium & Perlengkapan Event" },
+            { id: 68, name: "Q LINE + SIGN IN OUT POTRAIT LANDSCAPE", price: 120000, category: "Podium & Perlengkapan Event" },
+            { id: 69, name: "Q LINE + TALI BELUDRU", price: 150000, category: "Podium & Perlengkapan Event" },
+            { id: 70, name: "PONI MEJA", price: 20000, category: "Cover & Dekorasi Meja" },
+            { id: 71, name: "SEKERTING MEJA", price: 35000, category: "Cover & Dekorasi Meja" },
+            { id: 72, name: "ATASAN MEJA KOTAK", price: 20000, category: "Cover & Dekorasi Meja" },
+            { id: 73, name: "TAPLAK MEJA VIP", price: 25000, category: "Cover & Dekorasi Meja" },
+            { id: 74, name: "TEBAR PREMIUM GOLD, HITAM, PUTIH, ROSE GOLD", price: 100000, category: "Cover & Dekorasi Meja" },
+            { id: 75, name: "COVER KURSI STRECH", price: 8000, category: "Cover & Dekorasi Meja" },
+            { id: 76, name: "COVER KURSI RUMBAI", price: 6000, category: "Cover & Dekorasi Meja" },
+            { id: 77, name: "COVER MEJA KOTAK+SEKERTING", price: 40000, category: "Cover & Dekorasi Meja" },
+            { id: 78, name: "COVER MEJA BUNDAR D120 TEBAR", price: 40000, category: "Cover & Dekorasi Meja" },
+            { id: 79, name: "COVER MEJA BUNDAR D160 TEBAR", price: 60000, category: "Cover & Dekorasi Meja" },
+            { id: 80, name: "COVER MEJA BUNDAR D180 TEBAR", price: 80000, category: "Cover & Dekorasi Meja" },
+            { id: 81, name: "COVER MEJA IBM 180X45 STRECH", price: 60000, category: "Cover & Dekorasi Meja" },
+            { id: 82, name: "COVER MEJA KOTAK 120X60 STRECH", price: 40000, category: "Cover & Dekorasi Meja" },
+            { id: 83, name: "GUBUKAN + MEJA KOTAK+COVER", price: 150000, category: "Podium & Perlengkapan Event" },
+            { id: 84, name: "KOTAK ANGPAU", price: 150000, category: "Podium & Perlengkapan Event" },
+            { id: 85, name: "BUNGA MEJA FRESH", price: 150000, category: "Cover & Dekorasi Meja" },
+            { id: 86, name: "MINI GARDEN PERMETER", price: 350000, category: "Podium & Perlengkapan Event" },
+            { id: 87, name: "GATE BUNGA UK 2X3 M", price: 1500000, category: "Podium & Perlengkapan Event" },
+            { id: 88, name: "GUNTING PITA BIASA PERMETER", price: 250000, category: "Podium & Perlengkapan Event" },
+            { id: 89, name: "PEMBATAS VIP", price: 150000, category: "Podium & Perlengkapan Event" },
+            { id: 90, name: "GANTUNGAN BAJU+HANGER", price: 250000, category: "Podium & Perlengkapan Event" },
+            { id: 91, name: "BUNGA STANDING FRESH", price: 750000, category: "Podium & Perlengkapan Event" },
+            { id: 92, name: "GUNTING RONCE MELATI PERMETER", price: 750000, category: "Podium & Perlengkapan Event" },
+            { id: 93, name: "SHOWCASE", price: 1000000, category: "Podium & Perlengkapan Event" },
+            { id: 94, name: "TABLE NUMBER STAINLES", price: 35000, category: "Cover & Dekorasi Meja" },
+            { id: 95, name: "LAMPU TAMAN GANTUNG PERMETER", price: 75000, category: "Podium & Perlengkapan Event" },
+            { id: 96, name: "TEMPAT SAMPAH BESAR 120L", price: 250000, category: "Podium & Perlengkapan Event" },
+            { id: 97, name: "PODIUM VIP KAYU", price: 600000, category: "Podium & Perlengkapan Event" },
+            { id: 98, name: "PODIUM MINIMALIS HITAM / PUTIH STAINLESS", price: 600000, category: "Podium & Perlengkapan Event" },
+            { id: 99, name: "PODIUM MINIMALIS COKLAT STAINLESS", price: 600000, category: "Podium & Perlengkapan Event" },
+            { id: 100, name: "PODIUM AKRILIK", price: 1000000, category: "Podium & Perlengkapan Event" },
+            { id: 101, name: "PODIUM SIRINE", price: 1000000, category: "Podium & Perlengkapan Event" },
+            { id: 102, name: "TIANG BENDERA", price: 250000, category: "Podium & Perlengkapan Event" },
+            { id: 103, name: "FLIP CHARD", price: 250000, category: "Podium & Perlengkapan Event" },
+            { id: 104, name: "GONG D90 PERESMIAN", price: 1000000, category: "Podium & Perlengkapan Event" },
+            { id: 105, name: "FLOORING TINGGI 7cm + KARPET SECOND /M", price: 45000, category: "Flooring & Karpet" },
+            { id: 106, name: "FLOORING TINGGI 7cm + KARPET BARU/M", price: 55000, category: "Flooring & Karpet" },
+            { id: 107, name: "KARPET BUANA SECOND/M", price: 35000, category: "Flooring & Karpet" },
+            { id: 108, name: "KARPET BUANA BARU/M", price: 40000, category: "Flooring & Karpet" },
+            { id: 109, name: "KARPET PERMADANI UK 3X2 M", price: 200000, category: "Flooring & Karpet" },
+            { id: 110, name: "PARTISI R8 WARNA PUTIH/M", price: 100000, category: "Tenda & Partisi" },
+            { id: 111, name: "PARTISI R8 WARNA HITAM/M", price: 150000, category: "Tenda & Partisi" },
+            { id: 112, name: "TENDA PLAFON PERMETER2", price: 25000, category: "Tenda & Partisi" },
+            { id: 113, name: "TENDA DEKOR SERUT PERMETER2", price: 35000, category: "Tenda & Partisi" },
+            { id: 114, name: "TENDA DEKOR BALON PERMETER2", price: 45000, category: "Tenda & Partisi" },
+            { id: 115, name: "TENDA TRANSPARAN PERMETER2", price: 60000, category: "Tenda & Partisi" },
+            { id: 116, name: "TENDA HANGGAR (PLAFON) PERMETER2", price: 50000, category: "Tenda & Partisi" },
+            { id: 117, name: "TENDA HANGGAR (SERUT) PERMETER2", price: 60000, category: "Tenda & Partisi" },
+            { id: 118, name: "DINDING TENDA PERMETER (P*L*T)", price: 15000, category: "Tenda & Partisi" },
+            { id: 119, name: "DINDING TENDA PLASTIK PERMETER (P*L*T)", price: 50000, category: "Tenda & Partisi" },
+            { id: 120, name: "TENDA RODER POLOS PERMETER2", price: 65000, category: "Tenda & Partisi" },
+            { id: 121, name: "DEKORASI RODER SERUT / JUNTAI KAIN, PERMETER", price: 35000, category: "Tenda & Partisi" },
+            { id: 122, name: "TENDA SARNAVIL 3x3M 1 SET", price: 500000, category: "Tenda & Partisi" },
+            { id: 123, name: "TENDA SARNAVIL 5x5M 1 SET", price: 700000, category: "Tenda & Partisi" },
+            { id: 124, name: "PANGGUNG TINGGI 20 S/D 60 CM + Karpet /M", price: 120000, category: "Panggung" },
+            { id: 125, name: "PANGGUNG TINGGI 80 CM + Karpet/M", price: 140000, category: "Panggung" },
+            { id: 126, name: "PANGGUNG TINGGI 1Mtr + KARPET", price: 150000, category: "Panggung" },
+            { id: 127, name: "BACKDROP flexy China /m2", price: 200000, category: "Panggung" },
+            { id: 128, name: "TIRAI PUTIH / HITAM LOTTO TINGGI MAX 7M", price: 120000, category: "Panggung" },
+            { id: 129, name: "TIRAI PUTIH / HITAM LOTTO + LAMPU", price: 170000, category: "Panggung" },
+            { id: 130, name: "KURSI TAMAN ALFA 180 U/3 ORG", price: 100000, category: "Kursi & Sofa" },
+            { id: 131, name: "KURSI TAMAN EXTRA 120 U/2 ORG", price: 100000, category: "Kursi & Sofa" },
+            { id: 132, name: "KURSI TAMAN EXTRA 180 U/ 3 ORG", price: 100000, category: "Kursi & Sofa" },
+            { id: 133, name: "KURSI TAMAN SINGLE", price: 50000, category: "Kursi & Sofa" },
+            { id: 134, name: "TOPPING MEJA", price: 50000, category: "Cover & Dekorasi Meja" },
+            { id: 135, name: "RUNNER MEJA", price: 15000, category: "Cover & Dekorasi Meja" },
+            { id: 136, name: "NAPKIN (PUTIH, MERAH, MARUN)", price: 10000, category: "Cover & Dekorasi Meja" },
+            { id: 137, name: "PITA KURSI", price: 3000, category: "Cover & Dekorasi Meja" },
+            { id: 138, name: "TABLE DECOR PAKET (BUNGA ARTIFICIAL, LAMPU, LILIN)", price: 150000, category: "Cover & Dekorasi Meja" },
+            { id: 139, name: "AC STANDING 5 PK", price: 750000, category: "AC & Genset" },
+            { id: 140, name: "GENSET 40 KVA", price: 2700000, category: "AC & Genset" },
+            { id: 141, name: "GENSET 60 KVA", price: 3200000, category: "AC & Genset" },
+            { id: 142, name: "GENSET 80 KVA", price: 3700000, category: "AC & Genset" },
+            { id: 143, name: "GENSET 100 KVA", price: 4200000, category: "AC & Genset" },
+            { id: 144, name: "GENSET 150 KVA", price: 7000000, category: "AC & Genset" },
+            { id: 145, name: "GENSET 200 KVA", price: 9500000, category: "AC & Genset" },
+            { id: 146, name: "MCB/KELISTRIKAN", price: 250000, category: "AC & Genset" }
+        ];
+
+        const categories = [
+            "Semua",
+            "Kursi & Sofa",
+            "Meja & Barstool",
+            "Cover & Dekorasi Meja",
+            "Tenda & Partisi",
+            "Panggung",
+            "Flooring & Karpet",
+            "Podium & Perlengkapan Event",
+            "AC & Genset"
+        ];
+
+        // State Management
+        let selectedCategory = "Semua";
+        let searchQuery = "";
+        let cart = {}; // { itemId: quantity }
+
+        // Helper: Format Rupiah
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(number);
+        }
+
+        // Helper: Highlight search match in product name
+        function highlightText(text, query) {
+            if (!query.trim()) return text;
+            const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`(${escapedQuery})`, 'gi');
+            return text.replace(regex, '<mark class="bg-amber-500/30 text-amber-200 rounded px-0.5">$1</mark>');
+        }
+
+        // Render Category Filter Pills
+        function renderCategories() {
+            const container = document.getElementById('categoryContainer');
+            container.innerHTML = categories.map(cat => {
+                const isActive = selectedCategory === cat;
+                const count = cat === "Semua" 
+                    ? pricelistData.length 
+                    : pricelistData.filter(item => item.category === cat).length;
+
+                return `
+                    <button 
+                        onclick="selectCategory('${cat}')"
+                        class="flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 border ${
+                            isActive 
+                            ? 'bg-amber-500 text-zinc-950 border-amber-500 font-semibold shadow-md shadow-amber-500/20' 
+                            : 'bg-zinc-900 text-zinc-300 border-zinc-800 hover:border-zinc-700 hover:bg-zinc-800/80'
+                        }">
+                        <span>${cat}</span>
+                        <span class="text-[10px] px-1.5 py-0.2 rounded-full ${
+                            isActive ? 'bg-zinc-950/20 text-zinc-950' : 'bg-zinc-800 text-zinc-400'
+                        }">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Render Filtered Product Cards
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+            const resultCount = document.getElementById('resultCount');
+
+            const filtered = pricelistData.filter(item => {
+                const matchesCategory = selectedCategory === "Semua" || item.category === selectedCategory;
+                const q = searchQuery.toLowerCase().trim();
+                const matchesSearch = !q || 
+                    item.name.toLowerCase().includes(q) || 
+                    item.id.toString() === q ||
+                    `#${item.id}` === q ||
+                    item.category.toLowerCase().includes(q);
+                return matchesCategory && matchesSearch;
+            });
+
+            resultCount.textContent = `Menampilkan ${filtered.length} dari ${pricelistData.length} item`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            grid.innerHTML = filtered.map(item => {
+                const qty = cart[item.id] || 0;
+                const highlightedName = highlightText(item.name, searchQuery);
+
+                return `
+                    <div class="bg-darkcard border ${qty > 0 ? 'border-amber-500/50 bg-zinc-900/90' : 'border-darkborder hover:border-zinc-700'} rounded-2xl p-4 flex flex-col justify-between transition-all duration-200">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-zinc-800/90 text-zinc-400 border border-zinc-700/50">
+                                    #${String(item.id).padStart(3, '0')}
+                                </span>
+                                <span class="text-[10px] font-medium text-zinc-500 truncate">
+                                    ${item.category}
+                                </span>
+                            </div>
+                            <h3 class="text-sm font-semibold text-zinc-100 leading-snug">
+                                ${highlightedName}
+                            </h3>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="block text-[10px] text-zinc-500">Harga Sewa</span>
+                                <span class="text-base font-bold text-amber-400">${formatRupiah(item.price)}</span>
+                            </div>
+
+                            ${qty === 0 ? `
+                                <button 
+                                    onclick="updateCart(${item.id}, 1)" 
+                                    class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-amber-500 text-zinc-200 hover:text-zinc-950 font-semibold text-xs transition-all flex items-center gap-1.5 border border-zinc-700 hover:border-amber-500 active:scale-95">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    <span>Tambah</span>
+                                </button>
+                            ` : `
+                                <div class="flex items-center bg-zinc-950 border border-amber-500/40 rounded-xl p-1">
+                                    <button 
+                                        onclick="updateCart(${item.id}, -1)" 
+                                        class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white flex items-center justify-center transition-colors active:scale-90"
+                                        aria-label="Kurangi jumlah">
+                                        <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    <input 
+                                        type="number" 
+                                        min="1" 
+                                        value="${qty}" 
+                                        onchange="setCartQty(${item.id}, this.value)"
+                                        class="w-10 text-center bg-transparent text-xs font-bold text-amber-400 outline-none appearance-none"
+                                    >
+                                    <button 
+                                        onclick="updateCart(${item.id}, 1)" 
+                                        class="w-7 h-7 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 flex items-center justify-center transition-colors active:scale-90"
+                                        aria-label="Tambah jumlah">
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Category & Search Actions
+        function selectCategory(cat) {
+            selectedCategory = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            input.value = '';
+            searchQuery = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderProducts();
+            input.focus();
+        }
+
+        function resetFilters() {
+            selectedCategory = "Semua";
+            clearSearch();
+            renderCategories();
+            renderProducts();
+        }
+
+        // Cart / Estimator Functions
+        function updateCart(id, delta) {
+            const current = cart[id] || 0;
+            const next = current + delta;
+            if (next <= 0) {
+                delete cart[id];
+            } else {
+                cart[id] = next;
+            }
+            syncCartUI();
+        }
+
+        function setCartQty(id, val) {
+            const parsed = parseInt(val, 10);
+            if (isNaN(parsed) || parsed <= 0) {
+                delete cart[id];
+            } else {
+                cart[id] = parsed;
+            }
+            syncCartUI();
+        }
+
+        function clearCart() {
+            cart = {};
+            syncCartUI();
+            closeCartModal();
+            showToast("Keranjang estimasi dikosongkan");
+        }
+
+        function getCartSummary() {
+            let totalItems = 0;
+            let totalPrice = 0;
+            const items = [];
+
+            for (const [idStr, qty] of Object.entries(cart)) {
+                const id = parseInt(idStr, 10);
+                const product = pricelistData.find(p => p.id === id);
+                if (product && qty > 0) {
+                    const subtotal = product.price * qty;
+                    totalItems += qty;
+                    totalPrice += subtotal;
+                    items.push({ ...product, qty, subtotal });
+                }
+            }
+
+            return { items, totalItems, totalPrice };
+        }
+
+        function syncCartUI() {
+            renderProducts();
+            const { items, totalItems, totalPrice } = getCartSummary();
+            
+            const floatingBar = document.getElementById('floatingCartBar');
+            const badgeCount = document.getElementById('cartBadgeCount');
+            const floatingTotal = document.getElementById('cartFloatingTotal');
+            const modalTotal = document.getElementById('modalTotalPrice');
+
+            badgeCount.textContent = items.length;
+            floatingTotal.textContent = formatRupiah(totalPrice);
+            modalTotal.textContent = formatRupiah(totalPrice);
+
+            if (items.length > 0) {
+                floatingBar.classList.remove('translate-y-32');
+            } else {
+                floatingBar.classList.add('translate-y-32');
+            }
+
+            renderCartModalItems(items);
+        }
+
+        function renderCartModalItems(items) {
+            const listContainer = document.getElementById('cartItemsList');
+            
+            if (items.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="text-center py-10 text-zinc-500 text-xs">
+                        Belum ada item dipilih. Silakan tambahkan item dari katalog.
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = items.map(item => `
+                <div class="bg-zinc-950/90 border border-zinc-800/90 rounded-xl p-3 flex items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-bold text-zinc-500">#${item.id}</span>
+                            <h4 class="text-xs sm:text-sm font-semibold text-zinc-100 truncate">${item.name}</h4>
+                        </div>
+                        <div class="text-[11px] text-zinc-400 mt-0.5">
+                            ${formatRupiah(item.price)} × ${item.qty} = <span class="text-amber-400 font-semibold">${formatRupiah(item.subtotal)}</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <button onclick="updateCart(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white flex items-center justify-center">
+                            <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <input 
+                            type="number" 
+                            min="1" 
+                            value="${item.qty}" 
+                            onchange="setCartQty(${item.id}, this.value)"
+                            class="w-10 text-center bg-zinc-900 border border-zinc-700 rounded-lg py-1 text-xs font-bold text-white outline-none"
+                        >
+                        <button onclick="updateCart(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 flex items-center justify-center">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function openCartModal() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCartModal() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Generate formatted WhatsApp message
+        function buildWhatsAppMessage() {
+            const { items, totalPrice } = getCartSummary();
+            const eventDate = document.getElementById('eventDateInput').value.trim();
+            const eventLocation = document.getElementById('eventLocationInput').value.trim();
+
+            let lines = [
+                "Halo *SENARENT EQUIPMENT*,",
+                "Saya ingin menanyakan ketersediaan & estimasi sewa alat event berikut:",
+                ""
+            ];
+
+            if (eventDate) lines.push(`📅 *Tanggal Acara:* ${eventDate}`);
+            if (eventLocation) lines.push(`📍 *Lokasi:* ${eventLocation}`);
+            if (eventDate || eventLocation) lines.push("");
+
+            lines.push("*RINCIAN ITEM:*");
+            items.forEach((item, idx) => {
+                lines.push(`${idx + 1}. ${item.name}`);
+                lines.push(`   ${item.qty} unit × ${formatRupiah(item.price)} = *${formatRupiah(item.subtotal)}*`);
+            });
+
+            lines.push("");
+            lines.push(`💰 *TOTAL ESTIMASI: ${formatRupiah(totalPrice)}*`);
+            lines.push("");
+            lines.push("Mohon info ketersediaannya ya kak. Terima kasih!");
+
+            return lines.join("\n");
+        }
+
+        // Copy to Clipboard using execCommand fallback for iframe compatibility
+        function copySummaryToClipboard() {
+            const text = buildWhatsAppMessage();
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast("Rincian estimasi berhasil disalin!");
+            } catch (err) {
+                showToast("Gagal menyalin teks.");
+            }
+            
+            document.body.removeChild(textarea);
+        }
+
+        // Open WhatsApp with pre-filled order message
+        function sendOrderToWhatsApp() {
+            const text = buildWhatsAppMessage();
+            const encoded = encodeURIComponent(text);
+            const waUrl = `https://wa.me/6285817598733?text=${encoded}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // Toast Feedback
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.textContent = message;
+            
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 2600);
+        }
+
+        // Event Listeners
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            searchQuery = e.target.value;
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (searchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderProducts();
+        });
+
+        // Initial Render on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCategories();
+            renderProducts();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
